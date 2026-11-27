@@ -2,7 +2,7 @@
 {
     "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 20, // Waybar height (to be removed for auto height)
+    "height": 26, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
     "margin": "4 8 0 8",
@@ -143,13 +143,15 @@
     },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
-        "format": "",
+        "format-disabled": "󰲛",
         "format-wifi": "󰖩",
         "format-ethernet": "",
         "format-linked": "󰌘",
         "format-disconnected": "󰲛",
+        "format-disabled": "󰲛",
         "tooltip-format-wifi": "󰛳 {ifname} via {gwaddr}\n󰖩 {essid} ({signalStrength}%)\n {bandwidthUpBits}  {bandwidthDownBits}",
         "tooltip-format-ethernet": "󰛳 {ifname} via {gwaddr}\n {bandwidthUpBits}  {bandwidthDownBits}",
+        "tooltip-format-linked": "󰛳 {ifname} via {gwaddr}\n {bandwidthUpBits}  {bandwidthDownBits}",
         "tooltip-format-disconnected": "⚠ Disconnected",
         "on-click": "iwgtk"
     },
@@ -204,7 +206,7 @@
     "disk": {
         "format": " {percentage_used}%",
         "tooltip-format": "{used} out of {total} on {path}",
-        "path": "/home"
+        "paths": ["/home"]
     },
     "backlight": {
         "format": "{icon} {percent}%",
