@@ -10,14 +10,11 @@ local function main_mod(key)
 	return "SUPER + " .. key
 end
 
+hl.bind(main_mod("Q"), hl.dsp.window.close())
 hl.bind(main_mod("SHIFT + Q"), hl.dsp.exec_cmd("wleave"))
 
-hl.bind(main_mod("T"), hl.dsp.exec_cmd(consts.apps.terminal))
--- hl.bind(main_mod("E"), hl.dsp.exec_cmd(uwsm_launch_app(file_manager)))
 hl.bind(main_mod("S"), hl.dsp.exec_cmd(consts.apps.menu_app))
-
-hl.bind(main_mod("Q"), hl.dsp.window.close())
--- hl.bind(main_mod("W"), hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
+hl.bind(main_mod("W"), hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
 
 hl.bind(main_mod("V"), hl.dsp.window.float({ action = "toggle" }))
 hl.bind(main_mod("P"), hl.dsp.window.pseudo())
