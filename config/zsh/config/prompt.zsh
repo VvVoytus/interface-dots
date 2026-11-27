@@ -9,15 +9,8 @@ function prompt_starship_setup {
   # When loaded through the prompt command, these prompt_* options will be enabled
   prompt_opts=(cr percent sp subst)
 
-  if [[ -n "$1" ]]; then
-    local -a configs=(
-      $__zsh_config_dir/themes/$1.toml(N)
-      ${XDG_CONFIG_HOME:-$HOME/.config}/starship/$1.toml(N)
-    )
-    (( $#configs )) && export STARSHIP_CONFIG=$configs[1]
-  fi
-
   export STARSHIP_CONFIG=$XDG_CONFIG_HOME/starship/starship.toml
+  export STARSHIP_CACHE=$XDG_CACHE_HOME/starship
 
   # Initialize starship.
   if zstyle -t ':zsh:feature:prompt' 'use-cache'; then
