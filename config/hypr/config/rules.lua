@@ -53,7 +53,7 @@ hl.window_rule({
 hl.window_rule({
 	name = "tiled",
 	match = {
-		class = "^zen|com.mitchellh.ghostty|cursor$",
+		class = "^zen|com.mitchellh.ghostty|cursor|md.obsidian.Obsidian|org.mozilla.Thunderbird$",
 	},
 
 	tile = true,
