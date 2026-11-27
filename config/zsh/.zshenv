@@ -17,6 +17,11 @@ if [[ "$OSTYPE" != darwin* ]]; then
   export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
 fi
 
+# XDG USER
+if [ -e $XDG_CONFIG_HOME/user-dirs.dirs ]; then
+  source $XDG_CONFIG_HOME/user-dirs.dirs
+fi
+
 # ZSH
 export ZDOTDIR=${ZDOTDIR:-$XDG_CONFIG_HOME/zsh}
 export ZDATADIR=${ZDATADIR:-$XDG_DATA_HOME/zsh}
