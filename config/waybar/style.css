@@ -94,6 +94,7 @@ tooltip label {
   background-color: @mantle;
   border: 1px solid @surface2;
   border-radius: 1rem;
+  padding: 0 0.25rem;
 }
 
 #keyboard-state,
@@ -112,56 +113,59 @@ tooltip label {
 #clock,
 #custom-vpn,
 #custom-shutdown,
-#privacy-item {
+#privacy-item,
+#custom-dunst {
   background-color: transparent;
-  padding: 0 0.5rem;
   color: @text;
-}
-
-#wireplumber.muted,
-#bluetooth.disabled,
-#bluetooth.off,
-#network.disconnected,
-#temperature.critical {
-  color: @red;
-}
-
-#keyboard-state {
-  min-width: 0;
   margin: 0;
   padding: 0;
 }
 
-#keyboard-state > label {
-  margin-left: 0.25rem;
-}
-
-#keyboard-state > label.locked {
-  padding: 0 0 0 0.25rem;
+#keyboard-state > label.locked,
+#wireplumber.muted,
+#bluetooth.disabled,
+#bluetooth.off,
+#network.disabled,
+#network.disconnected,
+#custom-dunst.paused,
+#temperature.critical {
   color: @red;
 }
 
-#keyboard-state > label.locked:first-child {
-  margin-left: 0.5rem;
-  margin-right: 0;
+/* special case - keyboard state (multiple) */
+
+#keyboard-state {
+  min-width: 0;
 }
 
-#idle_inhibitor {
-  margin-left: 0;
-  padding-left: 0.25rem;
-  background-color: transparent;
-}
-
-#wireplumber {
-  padding-left: 0;
-}
-
-#bluetooth {
-  padding: 0 0.25rem 0 0;
-}
-
-#network {
+#keyboard-state > label.locked {
   padding: 0 0.25rem;
+}
+
+#keyboard-state > label.locked:first-child {
+  padding-left: 0.5rem;
+}
+
+/* root */
+
+#idle_inhibitor,
+#wireplumber,
+#bluetooth,
+#network,
+#custom-vpn,
+#custom-dunst,
+#custom-stats,
+#battery,
+#power-profiles-daemon {
+  padding: 0 0.25rem;
+}
+
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight {
+  padding: 0 0.5rem
 }
 
 #privacy-item:first-child {
@@ -169,17 +173,13 @@ tooltip label {
 }
 
 #privacy-item:last-child {
-  padding-right: 0.25rem;
+  padding-right: 0.5rem;
 }
 
 @keyframes blink {
   to {
     color: @red;
   }
-}
-
-#battery {
-  padding: 0 0.25rem;
 }
 
 /* Using steps() instead of linear as a timing function to limit cpu usage */
@@ -190,10 +190,6 @@ tooltip label {
   animation-timing-function: steps(12);
   animation-iteration-count: infinite;
   animation-direction: alternate;
-}
-
-#power-profiles-daemon {
-  padding-right: 1rem;
 }
 
 #power-profiles-daemon.performance {
@@ -208,17 +204,9 @@ tooltip label {
   color: @green;
 }
 
-#clock {
-  padding: 0 0.25rem;
-}
-
-#power-menu {
-  margin-right: 0.5rem;
-}
-
 #custom-shutdown {
   color: @red;
-  padding-right: 0;
+  padding-left: 0.25rem;
 }
 
 #idle_inhibitor:hover,
@@ -226,6 +214,7 @@ tooltip label {
 #bluetooth:hover,
 #network:hover,
 #custom-vpn:hover,
+#custom-dunst:hover,
 #custom-stats:hover,
 #privacy-item:hover {
   color: @rosewater;

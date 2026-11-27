@@ -21,9 +21,11 @@
         "wireplumber#source",
         "bluetooth",
         "network",
-        // "custom/vpn",
+        "custom/vpn",
+        "custom/dunst",
         "group/hardware",
-        "group/bat",
+        "battery",
+        "power-profiles-daemon",
         "custom/shutdown"
     ],
     // Modules configuration
@@ -32,11 +34,19 @@
         "show-special": true,
         "format": "{windows}",
         "format-window-separator": " ",
-        "window-rewrite-default": "",
+        "window-rewrite-default": "󰝥",
         "window-rewrite": {
             "class<com.mitchellh.ghostty>": "",
             "class<zen>": "󰖟",
-            "class<cursor>": ""
+            "class<cursor>": "",
+            "class<io.github.lgse.Strata>": "󰪶",
+            "class<com.saivert.pwvucontrol>": "󰤽",
+            "class<io.github.kaii_lb.Overskride>": "󰂯",
+            "class<com.network.manager>": "󰖩",
+            "class<io.missioncenter.MissionCenter>": "󰄨",
+            "class<md.obsidian.Obsidian": "󱓧",
+            "class<grok-bot>": "󰚩",
+            "class<org.mozilla.Thunderbird>": "󰇮"
         }
     },
     "mpd": {
@@ -139,7 +149,7 @@
         "tooltip-format-connected": " {controller_alias} via {controller_address}\n\n{num_connections} connected devices:\n{device_enumerate}",
         "tooltip-format-enumerate-connected": "󰂱 {device_alias}",
         "tooltip-format-enumerate-connected-battery": "󰂱 {device_alias} ({device_battery_percentage}%)",
-        "on-click": "blueman-manager"
+        "on-click": "overskride"
     },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
@@ -153,13 +163,31 @@
         "tooltip-format-ethernet": "󰛳 {ifname} via {gwaddr}\n {bandwidthUpBits}  {bandwidthDownBits}",
         "tooltip-format-linked": "󰛳 {ifname} via {gwaddr}\n {bandwidthUpBits}  {bandwidthDownBits}",
         "tooltip-format-disconnected": "⚠ Disconnected",
-        "on-click": "iwgtk"
+        "on-click": "nmgui"
     },
     "custom/vpn": {
-        "exec": "if expressvpnctl status | grep -q 'Connected to' ; then echo '󱔸'; else echo '󱔑'; fi",
+        "exec": "$XDG_CONFIG_HOME/waybar/scripts/vpn.sh listen",
         "interval": 1,
-        "on-click": "/opt/expressvpn/bin/expressvpn-client",
-        "tooltip": false
+        "on-click": "$XDG_CONFIG_HOME/waybar/scripts/vpn.sh toggle",
+        "format": "{icon}",
+        "format-icons": {
+            "on": "󰯅",
+            "off": "󰒙"
+        },
+        "tooltip": true,
+        "return-type": "json"
+    },
+    "custom/dunst": {
+        "exec": "$XDG_CONFIG_HOME/waybar/scripts/dunst.sh",
+        "interval": 1,
+        "on-click": "dunstctl set-paused toggle",
+        "format": "{icon}",
+        "format-icons": {
+            "unpaused": "",
+            "paused": ""
+        },
+        "tooltip": true,
+        "return-type": "json"
     },
     "group/hardware": {
         "orientation": "horizontal",
@@ -247,17 +275,6 @@
             }
         ],
         "ignore-monitor": true
-    },
-    "group/bat": {
-        "orientation": "horizontal",
-        "drawer": {
-            "transition-duration": 500,
-            "transition-left-to-right": false
-        },
-        "modules": [
-            "battery",
-            "power-profiles-daemon"
-        ]
     },
     "battery": {
         "states": {
